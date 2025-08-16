@@ -1,18 +1,261 @@
 @import './base.css';
 
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 20px;
+  margin-top: 6%;
   padding: 2rem;
   font-weight: normal;
+    font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+
+}
+small{
+    font-size: 12pt;
+
+}
+strong{
+  font-size: 12pt;
 }
 
-a,
+a{
+  text-decoration: none;
+  color: rgb(82, 154, 93);
+  transition: 0.4s;
+  padding: 8px;
+}
 .green {
   text-decoration: none;
   color: hsla(160, 100%, 37%, 1);
   transition: 0.4s;
-  padding: 3px;
+  padding: 5px;
+}
+
+
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  margin: 0;
+  background-image: linear-gradient(90deg,rgb(218, 243, 249) 0%, rgb(255, 255, 255) 50%, rgb(218, 243, 249)100%);
+}
+.btn{
+  background-color: #7086a2 !important;
+}
+.column{
+  display: flex;
+  flex-direction: column; 
+}
+.row{
+  display: flex;
+  flex-direction: row; 
+}
+header {
+  line-height: 1.5;
+  max-height: 100vh;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 2rem;
+}
+
+nav {
+
+  line-height: 75%;
+  position: fixed;
+  top: -1rem;
+  left: 0;
+  padding-right: 10px !important;
+  z-index: 5;
+  width: 100%;
+  height: 50px;
+  font-size: 18px;
+  text-align: center;
+  display: flex;
+  grid-column-end: 4;
+  flex-direction: row-reverse;
+  align-items: center;
+  background-color: #f7f7f7;
+  color: #f7f7f7;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+nav a.router-link-exact-active {
+  color: var(--color-text);
+}
+
+nav a.router-link-exact-active:hover {
+  background-color: transparent;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0 1rem;
+}
+
+h1{
+    font-family: "Zen Kurenaido", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 42pt !important;
+}
+
+
+
+strong{
+  font-weight: 300 ;
+}
+
+.center{
+  justify-items: center;
+  align-items: center;
+}
+
+.nav-button {
+  text-decoration: none;
+  color: #301b00;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px;
+  margin-left: 5px;
+  border-radius: 25px;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.nav-button:hover {
+  background-color:rgb(223, 235, 235);
+  color: #301b00;
+  transform: scale(1.05);
+  border: 0.5px solid #301b00;
+}
+
+.button {
+  background-color: #f7f7f7;
+  border: 1px solid #301b006f;
+  color: #301b00;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px;
+  margin-left: 5px;
+  border-radius: 25px;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.button:hover {
+  background-color: #dfe3eb;
+  color: #301b00;
+  transform: scale(1.05);
+  border: 2px solid #301b00;
+}
+
+.error-message {
+  margin-top: 20px;
+  color: red;
+  text-align: center;
+}
+
+.form-side {
+  flex: 1;
+  top:100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  padding-top: 10px;
+  background: #fbffff;
+  height: 80%;
+  border-radius: 20px;
+  width:100%;
+     box-shadow: 4px 4px 12px #9092946e,
+               -4px -4px 12px #ffffff6a;
+}
+
+.form-side h2 {
+  margin-bottom: 10px;
+}
+
+.form-side p {
+  margin-left: 20%;
+  margin-right: 15%;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.input-group {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.login-button {
+  width: 100%;
+  color:rgb(37, 63, 87);
+  background-color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px 20px;
+  margin-left: 10px;
+  border-radius: 25px;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.login-button:hover {
+  background:rgb(223, 228, 235);
+  color: #333;
+}
+
+.card {
+   box-shadow: 4px 4px 12px #9092946e,
+               -4px -4px 12px #ffffff6a;
+  border-radius: 15pt !important;
+  border:rgb(216, 227, 244) solid 2px !important;
+  margin-bottom: 0.5rem;
+}
+.card-header {
+    border-radius: 13pt 13pt 0pt 0pt !important;
+
+  padding: 0.25rem 1rem;
+  background-color: rgb(236, 243, 248) !important;
+}
+.btn{
+  background-color: #93aabc !important;
+}
+.item{
+  
+
+ box-shadow: 4px 4px 12px #9092946e,
+               -4px -4px 12px #ffffff6a;
+  background-color: #ffffff83;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  padding: 10px;
+  width: 100%;
+  text-align: left;
+  outline: none;
+  font-size: 14px;
+  border: 0;
+  border-radius: 15pt;
+    transition: 0.4s;
+
 }
 
 @media (hover: hover) {
@@ -23,13 +266,81 @@ a,
 
 @media (min-width: 1024px) {
   body {
+    position: 0 0 0 0;
     display: flex;
     place-items: center;
+    width: 100%;
   }
 
   #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    display: flow;
     padding: 0 2rem;
   }
+    header {
+    display: flex;
+    padding-right: calc(var(--section-gap) / 2);
+  }
+
+  .logo {
+    margin: 0 2rem 0 0;
+  }
+
+  header .wrapper {
+    display: flex;
+    place-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    text-align: right;
+    font-size: 1rem;
+    width: 100%;
+
+    padding: 1rem 0;
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 768px) {
+  body {
+    position: 0 0 0 0;
+    display: flex;
+    place-items: center;
+    width: 100%;
+  }
+
+  #app {
+    width: 100%;
+    display: flow;
+    padding: 20px 2rem;
+    margin: 10px;
+  }
+
+.button {
+  background-color: #f7f7f7;
+  border: 1px solid #301b006f;
+  color: #301b00;
+  font-size: 80%;
+  cursor: pointer;
+  padding: 10%;
+  margin-left: 5px;
+  border-radius: 25px;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+
+.nav-button {
+  text-decoration: none;
+  background-color: #f7f7f7;
+  border: 1px solid #301b00;
+  color: #301b00;
+  font-size: 80%;
+  cursor: pointer;
+  padding: 10px;
+  margin-left: 5px;
+  border-radius: 25px;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+
 }

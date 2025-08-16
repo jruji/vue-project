@@ -1,85 +1,87 @@
-<script setup lang="ts">
+<script>
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import Swal from 'sweetalert2';
+export default {
+  name: 'app',
+  data() {
+    return {
+      isLoggedIn: false,
+      umail: '',
+      upw: '',
+      uid: []
+
+    };
+  },
+  methods: {
+
+    logout() {
+      Swal.fire({
+        text: "Confirm to log out?",
+        showCancelButton: true,
+        confirmButtonText: 'Log Out',
+        confirmButtonColor: "#73a0e9"
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.isLoggedIn = false;
+          console.log("logged out");
+          this.umail = '';
+          this.upw = '';
+          this.uid = [];
+          this.$router.replace('/');
+          sessionStorage.setItem('isLoggedIn', false);
+          sessionStorage.setItem('umail', '');
+          sessionStorage.setItem('upw', '');
+          sessionStorage.setItem('uid', []);
+        }
+      });
+
+
+
+    },
+    login({ mail, pw, id }) {
+      this.isLoggedIn = true;
+      console.log("logged in");
+      this.umail = mail;
+      this.upw = pw;
+      this.uid = id;
+      sessionStorage.setItem('isLoggedIn', true);
+      sessionStorage.setItem('umail', this.umail);
+      sessionStorage.setItem('upw', this.upw);
+      sessionStorage.setItem('uid', JSON.stringify(this.uid));
+    },
+
+  },
+  mounted() {
+    this.isLoggedIn = (sessionStorage.getItem('isLoggedIn')) === 'true';
+    this.umail = sessionStorage.getItem('umail') || '';
+    this.upw = sessionStorage.getItem('upw') || '';
+    if (sessionStorage.getItem('uid'))
+      this.uid = JSON.parse(sessionStorage.getItem('uid')) || [];
+  }
+}
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
+  <div class="column">
+    <header>
       <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
+        <div>
+          <RouterLink to="/" class="nav-button">Home</RouterLink>
+          <RouterLink to="/homeSendRequest" class="nav-button">Requests</RouterLink>
+          <RouterLink to="/deviceList" class="nav-button">Devices</RouterLink>
+          <RouterLink to="/tokenPage" class="nav-button" v-if="isLoggedIn == true">Token</RouterLink>
+          <RouterLink to="/login" class="nav-button" v-if="isLoggedIn == false">Log In</RouterLink>
+          <RouterLink to="/signup" class="nav-button" v-if="isLoggedIn == false">Sign Up</RouterLink>
+          <button class="nav-button" style="height:34px; padding-top:8px; border:0px black solid;" v-else @click="logout">Log Out</button>
+
+
+
+        </div>
       </nav>
+
+    </header>
+    <div style="padding: 20px; width:100%; position:-1;">
+      <RouterView @LoggedIn="login" :umail="this.umail" :upw="this.upw" :uid="this.uid" />
     </div>
-  </header>
-
-  <RouterView />
+  </div>
 </template>
-
-<style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
-}
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
-}
-</style>
