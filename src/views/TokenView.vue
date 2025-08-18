@@ -157,7 +157,6 @@ export default {
                     const loc = response3.data.installationLocation.descriptions.en;
                     devs.push({d, dType, loc});
                 }
-                console.log(id, desc, devs);
                 this.devList.push({id,desc,devs});
             }
             
